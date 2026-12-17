@@ -93,9 +93,9 @@ def render_dashboard(
         st.subheader("Pet Safety Reminders")
         st.markdown(
             """
-            <div class="soft-card-lavender">
-                <div style="font-weight:700;margin-bottom:0.45rem;">🛡️ Educational & Safety Policy</div>
-                <ul style="margin:0;padding-left:1.15rem;font-size:0.9rem;line-height:1.55;color:#39465B;">
+            <div class="soft-card-lavender" style="color:#1E293B;">
+                <div style="font-weight:700;margin-bottom:0.45rem;color:#1E293B;">🛡️ Educational & Safety Policy</div>
+                <ul style="margin:0;padding-left:1.15rem;font-size:0.9rem;line-height:1.55;color:#334155;">
                     <li><b>No Diagnosis or Prescriptions:</b> This assistant provides general pet-care education and never replaces a licensed veterinarian.</li>
                     <li><b>Toxic Hazards:</b> Keep chocolate, grapes/raisins, xylitol, onions, garlic, lilies (cats), and avocado (birds/rabbits) strictly out of reach.</li>
                     <li><b>Emergency Signs:</b> Difficulty breathing, seizures, collapse, heavy bleeding, or suspected poisoning require immediate emergency vet care.</li>
@@ -121,9 +121,9 @@ def render_dashboard(
             for sess in sessions[:3]:
                 st.markdown(
                     f"""
-                    <div class="soft-card" style="padding:0.85rem 1.05rem;">
-                        <div style="font-weight:700;font-size:0.94rem;">{html.escape(sess.get('title', 'Chat Session'))}</div>
-                        <div style="font-size:0.8rem;color:#5A677B;">
+                    <div class="soft-card" style="padding:0.85rem 1.05rem;color:#1E293B;">
+                        <div style="font-weight:700;font-size:0.94rem;color:#1E293B;">{html.escape(sess.get('title', 'Chat Session'))}</div>
+                        <div style="font-size:0.8rem;color:#475569;">
                             Pet: <b>{html.escape(sess.get('pet_name', 'General'))}</b> • {html.escape(sess.get('updated_at', ''))}
                         </div>
                     </div>

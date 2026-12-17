@@ -56,9 +56,9 @@ def render_pet_profiles(profile_manager: ProfileManager) -> None:
                 badge = '<span class="pill pill-green">Active Pet</span>' if is_active else ""
                 st.markdown(
                     f"""
-                    <div class="{card_cls}">
+                    <div class="{card_cls}" style="color:#1E293B;">
                         <div style="display:flex;justify-content:space-between;align-items:center;">
-                            <span style="font-size:1.15rem;font-weight:800;">{icon} {html.escape(pet.name)}</span>
+                            <span style="font-size:1.15rem;font-weight:800;color:#1E293B;">{icon} {html.escape(pet.name)}</span>
                             {badge}
                         </div>
                         <div style="margin:0.4rem 0;">

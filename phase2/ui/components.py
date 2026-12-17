@@ -99,9 +99,9 @@ def render_active_pet_card(pet: Optional[PetProfile]) -> None:
 
     st.markdown(
         f"""
-        <div class="soft-card-blue">
+        <div class="soft-card-blue" style="color:#1E293B;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
-                <span style="font-size:1.18rem;font-weight:800;">{icon} {html.escape(pet.name)}</span>
+                <span style="font-size:1.18rem;font-weight:800;color:#1E293B;">{icon} {html.escape(pet.name)}</span>
                 <span class="pill pill-green">Active Profile</span>
             </div>
             <div>{"".join(pills)}</div>
