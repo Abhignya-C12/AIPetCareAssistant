@@ -1,194 +1,246 @@
-# AI Pet Care Assistant — Phase 2
+# AI Pet Care Assistant
 
-An intelligent, **100% offline**, explainable, rule-based **AI Pet Care Assistant** built with Python and Streamlit. It supports **Dogs, Cats, Rabbits, Birds, and other domestic pets**, maintains **personalized pet profiles** in local JSON storage, recognizes **21 user intents**, reasons over **structured logical facts and 30 domain rules**, asks targeted **follow-up questions**, enforces **veterinary safety guardrails**, and explains every recommendation transparently.
-
-> **Strictly Offline & Rule-Based:** Zero external LLM APIs (no OpenAI, Gemini, Claude, Groq), no local generative LLMs, and no external chatbot frameworks (Rasa, Dialogflow, ChatterBot).
+AI Pet Care Assistant (Phase 2) is an offline, rule-based pet care chatbot built with Python and Streamlit. It stores individual pet profiles locally and uses structured logical facts and rules to answer everyday pet care questions in a clear, explainable way.
 
 ---
 
-## Table of Contents
+## About the Project
 
-1. [Project Introduction](#1-project-introduction)
-2. [Problem Statement](#2-problem-statement)
-3. [Objectives](#3-objectives)
-4. [Features](#4-features)
-5. [Technologies Used](#5-technologies-used)
-6. [Architecture](#6-architecture)
-7. [Intent Recognition](#7-intent-recognition)
-8. [Knowledge Base](#8-knowledge-base)
-9. [Logical Facts and Rules](#9-logical-facts-and-rules)
-10. [Unification](#10-unification)
-11. [Forward Chaining](#11-forward-chaining)
-12. [Backward Chaining](#12-backward-chaining)
-13. [Dialogue Management](#13-dialogue-management)
-14. [Explanation System](#14-explanation-system)
-15. [Offline Operation](#15-offline-operation)
-16. [Installation](#16-installation)
-17. [Execution](#17-execution)
-18. [Testing](#18-testing)
+Most general chatbots give generic pet advice that ignores important details such as a pet's species, age, weight, activity level, or food allergies. For example, a growing puppy and a senior dog do not have the same exercise or diet needs, and foods that are harmless for one species can be dangerous for another.
+
+We built this project to give pet owners a simple assistant that remembers their pet's profile and answers common care questions based on those stored details. Instead of connecting to an external AI or LLM API, the chatbot uses a rule-based approach built with regular expressions, logical predicates, and an editable knowledge base so every answer stays predictable, offline, and easy to verify.
 
 ---
 
-## 1. Project Introduction
+## Project Objectives
 
-Phase 2 transforms the AI Pet Care Assistant into a personalized, stateful, knowledge-based expert system. Instead of giving generic one-size-fits-all pet tips, the assistant learns each pet's species, breed, age, life stage, weight, activity level, allergies, and medical notes, converts those details into logical predicates, and derives tailored educational care advice using symbolic AI reasoning.
+- **Personalized pet-care assistance:** Tailor food, exercise, grooming, vaccination, and general care guidance to the selected pet profile.
+- **Pet profile management:** Allow users to add, edit, delete, and switch between multiple pet profiles saved locally.
+- **Offline functionality:** Run completely on the local machine without relying on internet access or external AI APIs.
+- **Knowledge-based answers:** Derive responses strictly from verified domain facts and rules rather than guessing.
+- **Explainable reasoning:** Show the detected intent, pet facts, activated rules, variable bindings, and reasoning steps behind each answer.
 
-## 2. Problem Statement
+---
 
-General search engines and generic chatbots overlook critical pet-specific details—such as whether a dog is a growing puppy or a senior, whether a pet has a chicken allergy, or whether a species (like a rabbit or bird) has strict safety restrictions. Furthermore, cloud-based LLM chatbots cannot operate offline and often hallucinate unsafe medical claims. This project solves these problems using verifiable, offline rule-based reasoning.
+## Features
 
-## 3. Objectives
+- **Personalized Pet Profiles:** Supports Dogs, Cats, Rabbits, Birds, and other domestic pets, storing fields such as name, species, breed, age, date of birth, weight, gender, activity level, food preferences, allergies, health conditions, vaccination info, daily routine, and notes.
+- **Streamlit Web Interface:** Includes six pages—Home Dashboard, Chat with Pet Assistant, My Pets, Pet Care Knowledge Base, Conversation History, and About Project.
+- **Intent Recognition:** Classifies user messages across 21 distinct intents using regular expressions and keyword patterns, and extracts profile attributes from natural sentences.
+- **Pet-Care Knowledge Base:** Organizes 14 pet-care categories, static domain facts, and 30 logical rules (`R1` to `R30`) in a separate JSON file.
+- **Rule-Based Inference:** Provides an inference engine structure supporting unification, forward chaining, and backward chaining, integrated with the dialogue manager.
+- **Follow-Up Questions:** Detects when essential information (such as age or weight for feeding portions) is missing and asks for it without repeating questions about already saved fields.
+- **Safety Checks:** Screens messages for emergency symptoms (such as seizures, breathing difficulty, or suspected poisoning) and blocks requests to diagnose illnesses or prescribe medications.
+- **Conversation History:** Saves and displays previous chat sessions locally in JSON.
+- **Explanation of Answers:** Supports `"Why?"` and `"Which rule did you use?"` follow-ups and includes an explanation toggle directly in the chat UI.
 
-- Build an offline, rule-based personalized pet-care assistant in Python.
-- Support multiple persistent pet profiles (`Dog`, `Cat`, `Rabbit`, `Bird`, `Other`) stored in JSON.
-- Implement regex-and-keyword intent recognition across 21 distinct intents.
-- Organize an editable, category-based knowledge base with structured facts and >=20 domain rules (`R1`–`R30`).
-- Provide a clean inference engine interface (`unify()`, `forward_chain()`, `backward_chain()`) designed for academic implementation and seamless integration.
-- Deliver conversational dialogue management with follow-up questions and explainable *"Why?"* responses.
-- Enforce strict pet health safety rules (no diagnoses, no prescriptions, emergency vet warnings).
-- Present a polished, pastel-themed Streamlit web application.
+---
 
-## 4. Features
+## Technologies Used
 
-- **Personalized Multi-Pet Profiles:** Create, edit, delete, and switch between multiple pets; store 14+ profile fields locally in `pet_profiles/pets.json`.
-- **21-Intent NLP Classifier:** Understands paraphrases (e.g., *"What should I feed my dog?"*, *"Which food is good for my dog?"*, *"Can you suggest food for Bruno?"*) and extracts entities like name, species, breed, age, weight, gender, activity level, and allergies.
-- **Structured Knowledge Base:** 14 pet-care categories, domain base facts, and 30 logical rules (`R1`–`R30`) stored in `knowledge_base/knowledge_data.json`.
-- **Explainable Reasoning & "Why?" Support:** Shows detected intent, pet facts used, rule IDs activated, variable substitutions, reasoning trace, and final conclusion.
-- **Smart Follow-Up Questions:** Never re-asks information already stored in the active pet profile; prompts only for missing required fields and automatically answers once collected.
-- **Veterinary Safety Guardrails:** Detects emergency signs (seizures, poisoning, breathing trouble) and blocks unsafe diagnosis/medication dosage requests.
-- **Modern Streamlit UI:** 6 dedicated pages—Home Dashboard, Chat with Pet Assistant, My Pets, Pet Care Knowledge Base, Conversation History, and About Project.
+- **Python 3** — Core programming language used across all modules (`dataclasses`, `pathlib`, `uuid`, `datetime`).
+- **Streamlit** (`streamlit>=1.35.0`) — Used to build the interactive web interface and multi-page layout.
+- **Regular Expressions (`re`)** — Used for intent classification, entity extraction, and safety pattern checks.
+- **JSON (`json`)** — Used to store pet profiles, the knowledge base, and saved conversation history locally.
+- **Pytest** (`pytest>=8.0.0`) — Used to run unit, integration, offline-check, and UI smoke tests.
 
-## 5. Technologies Used
+---
 
-- **Python 3.10+** — Core language for logic, NLP, and data persistence
-- **Regular Expressions (`re`)** — Pattern-based intent classification and entity extraction
-- **JSON (`json`)** — Local storage for pet profiles, knowledge data, and chat logs
-- **Streamlit** — Interactive, responsive pastel-themed web interface
-- **Pytest** — Automated unit, integration, offline, and UI testing
+## How the Chatbot Works
 
-## 6. Architecture
+1. **User enters a question:** The user types a message in the Streamlit chat page (or selects a suggested question).
+2. **Safety screening:** `SafetyGuard` checks the message first for emergency symptoms or requests for medical diagnosis or medication dosages. If triggered, it returns an immediate veterinary warning.
+3. **Intent identification:** `IntentRecognizer` matches the message against patterns for 21 intents (such as `food_nutrition`, `exercise`, `grooming`, `vaccination`, `pet_profile_creation`, or `why_question`) and extracts details like pet name, species, age, breed, or weight.
+4. **Pet profile retrieval:** `ProfileManager` loads the currently active pet profile (or creates/updates one during onboarding) and `facts_from_pet_profile()` converts the stored attributes into logical facts such as `pet_type(Bruno, Dog)` and `life_stage(Bruno, Adult)`.
+5. **Knowledge base lookup:** Static base facts and rules (`R1`–`R30`) are loaded from `knowledge_base/knowledge_data.json`.
+6. **Inference and follow-up handling:** If required profile fields are missing for the question, `DialogueManager` asks a follow-up question first. Otherwise, `InferenceEngine` evaluates facts and rules using `unify()`, `forward_chain()`, and `backward_chain()`. *(Note: As part of our academic assignment, `unify()`, `forward_chain()`, and `backward_chain()` in `chatbot/inference_engine.py` are structured as interfaces to be implemented personally; while they raise `NotImplementedError`, `DialogueManager` uses an internal condition-matching fallback so the chatbot remains functional.)*
+7. **Answer generation and explanation:** The matched rule template is filled with the pet's details, and `ExplanationReport` records the intent, facts used, rule IDs activated, variable substitutions, and reasoning steps so the user can inspect them or ask `"Why?"`.
+
+---
+
+## Project Structure
 
 ```text
-User Message
-     │
-     ▼
-[1. SafetyGuard] ──(Emergency / Diagnosis / Rx?)──▶ Urgent Vet Referral Warning
-     │ Safe
-     ▼
-[2. IntentRecognizer] ──▶ Intent (21 classes) + Extracted Entities
-     │
-     ▼
-[3. DialogueManager + ProfileManager]
-     ├── Profile Creation / Update / Switching / Follow-Up Slot Collection
-     └── Converts Active PetProfile ──▶ Ground Logical Facts
-                                              │
-                                              ▼
-[4. InferenceEngine] ◀── Base Facts + Rules (knowledge_data.json)
-     ├── unify()
-     ├── forward_chain()
-     └── backward_chain()
-     │
-     ▼
-[5. ExplanationSystem] ──▶ Structured Trace + "Why?" Answers + Streamlit UI
+phase2/
+│
+├── app.py
+├── pytest.ini
+├── requirements.txt
+├── README.md
+│
+├── .streamlit/
+│   └── config.toml
+│
+├── chatbot/
+│   ├── __init__.py
+│   ├── dialogue_manager.py
+│   ├── explanation.py
+│   ├── inference_engine.py
+│   ├── intent_recognition.py
+│   ├── safety.py
+│   └── session_manager.py
+│
+├── data/
+│   └── conversations.json
+│
+├── docs/
+│   ├── architecture.md
+│   ├── implementation_guide.md
+│   └── viva_preparation.md
+│
+├── knowledge_base/
+│   ├── __init__.py
+│   ├── facts.py
+│   ├── knowledge_data.json
+│   └── rules.py
+│
+├── pet_profiles/
+│   ├── __init__.py
+│   ├── pets.json
+│   └── profile_manager.py
+│
+├── tests/
+│   ├── __init__.py
+│   ├── conftest.py
+│   ├── test_dialogue.py
+│   ├── test_inference.py
+│   ├── test_intents.py
+│   ├── test_knowledge_base.py
+│   └── test_ui_smoke.py
+│
+└── ui/
+    ├── __init__.py
+    ├── about_view.py
+    ├── chat.py
+    ├── components.py
+    ├── dashboard.py
+    ├── history_view.py
+    ├── knowledge_view.py
+    ├── pet_profiles.py
+    └── styles.py
 ```
 
-## 7. Intent Recognition
+---
 
-Implemented in `chatbot/intent_recognition.py` (`IntentRecognizer`), supporting 21 intents:
-`greetings`, `goodbye`, `pet_profile_creation`, `pet_profile_update`, `pet_information`, `food_nutrition`, `exercise`, `grooming`, `vaccination`, `general_health`, `common_symptoms`, `hygiene`, `behaviour`, `training`, `pet_safety`, `age_related_care`, `weight_management`, `sleep_rest`, `dental_care`, `why_question`, and `unknown`.
+## Installation and Setup
 
-Each intent uses weighted compiled regular expressions and keyword patterns, plus entity extraction for pet attributes (`name`, `animal_type`, `breed`, `age`, `weight`, `gender`, `activity_level`, `allergies`).
-
-## 8. Knowledge Base
-
-Located in `knowledge_base/` and separated from chatbot logic:
-- `knowledge_data.json`: Editable JSON store with **14 categories**, **base facts**, and **30 rules (`R1`–`R30`)**.
-- `facts.py`: Defines immutable `Predicate` objects and `facts_from_pet_profile(pet)`.
-- `rules.py`: Defines `Rule` objects and category/rule loaders.
-
-## 9. Logical Facts and Rules
-
-Facts use first-order-like ground predicates:
-```text
-pet_type(Bruno, Dog)
-life_stage(Bruno, Adult)
-activity_level(Bruno, High)
-has_allergy_flag(Bruno, Yes)
-```
-Rules use conditions with variables (prefixed with `?`) and conclusions:
-```text
-Rule R2 [Nutrition]:
-  IF   pet_type(?pet, Dog) AND life_stage(?pet, Adult) AND activity_level(?pet, High)
-  THEN recommend_diet(?pet, active_adult_dog_diet)
-```
-
-## 10. Unification
-
-`unify(term1, term2, substitution=None)` in `chatbot/inference_engine.py` matches two terms or `Predicate` objects, binds variables (like `?pet`) consistently to constants (like `Bruno`), rejects conflicting bindings or predicate mismatches, and returns an updated substitution dictionary (or `None`).
-
-*(Academic Assignment Note: `unify()`, `forward_chain()`, and `backward_chain()` are left as documented stubs with `NotImplementedError` for you to implement personally. See `docs/implementation_guide.md`.)*
-
-## 11. Forward Chaining
-
-`forward_chain(facts, rules, max_iterations=100)` is **data-driven** reasoning: it starts from known facts, repeatedly checks which rules have all conditions satisfied via `unify()`, applies substitutions to generate new conclusion facts without duplicates, records activated rules, and stops when no new facts can be derived.
-
-## 12. Backward Chaining
-
-`backward_chain(goal, facts, rules, ...)` is **goal-driven** reasoning: it starts from a query goal (e.g., `recommend_diet(Bruno, ?diet)`), checks if a known fact unifies with it, or recursively decomposes matching rule conclusions into subgoal conditions while tracking substitutions, preventing cycles via `visited`/`max_depth`, and recording a complete proof trace.
-
-## 13. Dialogue Management
-
-`chatbot/dialogue_manager.py` maintains conversation memory, active pet selection, pending slot-collection state (`pending_context`), and the last `ExplanationReport`. While `unify()`, `forward_chain()`, and `backward_chain()` raise `NotImplementedError`, `DialogueManager` gracefully falls back to an internal condition matcher so the application remains usable, and automatically switches over to your custom inference engine as soon as you complete those three functions.
-
-## 14. Explanation System
-
-`chatbot/explanation.py` packages every rule-based response with:
-- Detected intent
-- Relevant pet profile fields
-- Ground facts used
-- Rule IDs activated (`R1`..`R30`)
-- Variable substitutions (`?pet = Bruno`)
-- Step-by-step reasoning trace
-- Final conclusion
-
-If the knowledge base lacks verified rules for a question, the bot responds honestly:
-> *"I don't have enough verified information in my knowledge base to answer that question."*
-
-## 15. Offline Operation
-
-All processing runs locally in Python using regex, JSON files, and local Streamlit rendering. No API keys, internet connections, or external AI services are needed at runtime.
-
-## 16. Installation
-
-From the `phase2` directory:
+1. Make sure **Python 3.10 or higher** is installed on your system.
+2. Clone the repository and navigate to the `phase2` directory:
 
 ```bash
-cd phase2
+git clone https://github.com/Abhignya-C12/AIPetCareAssistant.git
+cd AIPetCareAssistant/phase2
+```
+
+3. (Optional) Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+# On Windows:
+.venv\Scripts\activate
+# On macOS/Linux:
+source .venv/bin/activate
+```
+
+4. Install the required packages:
+
+```bash
 pip install -r requirements.txt
 ```
 
-## 17. Execution
+---
 
-Launch the Streamlit application:
+## Running the Application
+
+Start the Streamlit web application from inside the `phase2` folder:
 
 ```bash
-cd phase2
 streamlit run app.py
 ```
 
-## 18. Testing
+After running this command, Streamlit will start a local server and open the application in your browser at `http://localhost:8501`.
 
-Run the complete test suite:
+To run the automated test suite from inside `phase2`:
 
 ```bash
-cd phase2
 pytest -v -rsx
 ```
 
-### Tests Depending on Your Inference Engine Implementation
-In `tests/test_inference.py`, the following three tests directly exercise `unify()`, `forward_chain()`, and `backward_chain()` and are marked with `@pytest.mark.student_inference` (`xfail(raises=NotImplementedError)` until you implement them):
-1. `test_unify_variables_constants_and_mismatches`
-2. `test_forward_chain_derives_new_facts_without_duplicates`
-3. `test_backward_chain_proves_goal_and_prevents_cycles`
+*(In `tests/test_inference.py`, the three tests directly testing `unify()`, `forward_chain()`, and `backward_chain()` are marked as expected `NotImplementedError` failures until those functions are implemented.)*
 
-All other 19 tests (intents, knowledge base, profile CRUD, dialogue flows, follow-ups, safety, offline verification, and Streamlit UI smoke tests) pass out of the box.
+---
+
+## Example Interaction
+
+```text
+User: My dog's name is Bruno.
+Bot:  That's a lovely name! What breed is Bruno?
+
+User: Golden Retriever.
+Bot:  I've updated Bruno's profile. How old is Bruno?
+
+User: 3 years.
+Bot:  Great! Bruno's profile has been updated.
+
+User: What food is suitable for him?
+Bot:  For Bruno (adult dog, 3 years, current body weight), provide a complete adult dog
+      diet split into two measured meals per day. Keep treats under 10% of daily calories
+      and avoid table scraps.
+
+User: Why?
+Bot:  Here is how I reached my previous recommendation:
+      - Detected Intent: Food and Nutrition (food_nutrition)
+      - Relevant Pet Information: Name: Bruno, Animal Type: Dog, Breed: Golden Retriever,
+        Age: 3 years, Life Stage: Adult
+      - Facts Used: pet_type(Bruno, Dog), life_stage(Bruno, Adult)
+      - Rule IDs Activated: R3 (Nutrition)
+        - R3: Adult dogs need balanced adult maintenance nutrition to sustain energy and
+          lean muscle without excess weight gain.
+      - Variable Substitutions: ?pet = Bruno
+```
+
+---
+
+## Offline Functionality
+
+This project runs completely offline once dependencies are installed. It does not call OpenAI, Gemini, Claude, Groq, or any external NLP/chatbot cloud service, and does not use local generative models.
+
+All intent matching runs locally using Python regular expressions, pet profiles and chat logs are saved in local JSON files (`pet_profiles/pets.json` and `data/conversations.json`), and all answers come from the local rules and facts in `knowledge_base/knowledge_data.json`.
+
+---
+
+## Limitations
+
+- **Fixed knowledge base:** The chatbot can only answer questions covered by the 30 rules and base facts in `knowledge_data.json`. For unsupported topics, it states that it does not have enough verified information rather than guessing.
+- **Pattern-based intent matching:** Because intent detection relies on regular expressions and keywords, unusual phrasing or typos may be classified as `unknown`.
+- **Not veterinary medical advice:** The assistant provides general educational care tips only. It cannot diagnose illnesses, prescribe medication, or replace a licensed veterinarian.
+- **Assignment stubs:** The core `unify()`, `forward_chain()`, and `backward_chain()` functions in `chatbot/inference_engine.py` are prepared as documented stubs for academic implementation; until completed, reasoning uses the dialogue manager's fallback matcher.
+
+---
+
+## Future Improvements
+
+- Complete and benchmark custom conflict-resolution strategies inside the inference engine.
+- Expand `knowledge_data.json` with breed-specific grooming, seasonal care, and more detailed profiles for rabbits, birds, and small mammals.
+- Add spelling tolerance or synonym expansion to improve regex intent matching.
+- Add local reminder tracking for vaccination due dates and routine vet checkups.
+- Support exporting a pet's profile and care summary as a printable document.
+
+---
+
+## Learning Outcomes
+
+While building Phase 2 of this project, we gained practical experience in:
+
+- Structuring a modular Python application separating UI, dialogue logic, knowledge data, and storage.
+- Representing domain knowledge as logical predicates (`facts.py`) and conditional rules (`rules.py`).
+- Designing rule-based intent recognition and entity extraction with regular expressions.
+- Understanding how unification, forward chaining, and backward chaining connect facts to conclusions.
+- Building explainable chatbot responses and safe boundaries for health-related queries.
+- Creating a clean, responsive local web interface using Streamlit.
+
+---
+
+## Project Information
+
+This project was developed as part of the **Artificial Intelligence (BCS515B)** Phase 2 academic assignment at **RV Institute of Technology and Management**.
