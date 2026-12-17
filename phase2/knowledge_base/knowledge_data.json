@@ -1,0 +1,452 @@
+{
+  "categories": [
+    "General pet care",
+    "Dog care",
+    "Cat care",
+    "Rabbit care",
+    "Bird care",
+    "Nutrition",
+    "Exercise",
+    "Grooming",
+    "Vaccination",
+    "Hygiene",
+    "Behaviour",
+    "Training",
+    "Common health concerns",
+    "Safety and emergencies"
+  ],
+  "base_facts": [
+    {"predicate": "core_vaccine", "args": ["Dog", "Rabies and DHPP (Distemper, Hepatitis, Parvovirus, Parainfluenza)"]},
+    {"predicate": "core_vaccine", "args": ["Cat", "Rabies and FVRCP (Feline Viral Rhinotracheitis, Calicivirus, Panleukopenia)"]},
+    {"predicate": "core_vaccine", "args": ["Rabbit", "RHDV2 (Rabbit Hemorrhagic Disease Virus) and Myxomatosis where regionally recommended"]},
+    {"predicate": "core_vaccine", "args": ["Bird", "Polyomavirus (for susceptible species, per avian vet guidance)"]},
+    {"predicate": "core_vaccine", "args": ["Other", "Species-specific preventive care evaluated by an exotic pet veterinarian"]},
+
+    {"predicate": "toxic_item", "args": ["Dog", "Chocolate, grapes, raisins, onions, garlic, xylitol, and macadamia nuts"]},
+    {"predicate": "toxic_item", "args": ["Cat", "Lilies, onions, garlic, chocolate, grapes, caffeine, and essential oils"]},
+    {"predicate": "toxic_item", "args": ["Rabbit", "Iceberg lettuce, avocado, chocolate, onions, potatoes, and sugary human snacks"]},
+    {"predicate": "toxic_item", "args": ["Bird", "Avocado, chocolate, caffeine, alcohol, Teflon/PTFE non-stick fumes, and salty foods"]},
+    {"predicate": "toxic_item", "args": ["Other", "Pesticides, human medications, chocolate, caffeine, and unverified household plants"]},
+
+    {"predicate": "staple_diet", "args": ["Rabbit", "Unlimited fresh Timothy or orchard grass hay (80%+ of diet), leafy greens, and measured timothy pellets"]},
+    {"predicate": "staple_diet", "args": ["Bird", "Species-appropriate formulated pellets (60-70%), fresh vegetables, and limited seeds/fruits"]},
+    {"predicate": "hydration_rule", "args": ["General", "Clean, fresh drinking water must be available at all times and refreshed daily"]},
+    {"predicate": "vet_checkup_frequency", "args": ["Adult", "At least once every 12 months for preventive wellness exams"]},
+    {"predicate": "vet_checkup_frequency", "args": ["Senior", "Every 6 months for proactive senior wellness monitoring"]},
+    {"predicate": "dental_care_habit", "args": ["Dog", "Regular tooth brushing with pet-safe enzymatic toothpaste and veterinary dental checks"]},
+    {"predicate": "dental_care_habit", "args": ["Cat", "Gentle pet-safe tooth brushing and VOHC-approved dental care options"]},
+    {"predicate": "dental_care_habit", "args": ["Rabbit", "Continuous hay chewing to wear down ever-growing teeth naturally"]}
+  ],
+  "rules": [
+    {
+      "rule_id": "R1",
+      "category": "Nutrition",
+      "intents": ["food_nutrition"],
+      "conditions": [
+        ["pet_type", "?pet", "Dog"],
+        ["life_stage", "?pet", "Puppy"]
+      ],
+      "conclusion": ["recommend_diet", "?pet", "puppy_growth_formula"],
+      "explanation": "Puppies grow rapidly and require nutrient-dense puppy food rich in protein, calcium, and DHA split into 3-4 small meals daily.",
+      "required_profile_fields": ["age", "weight"],
+      "advice_template": "For {pet} (a {age} puppy weighing {weight}), choose a complete, balanced puppy-growth formula fed in 3 to 4 small measured meals per day. Always transition foods gradually over 7 days and keep fresh water available.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R2",
+      "category": "Nutrition",
+      "intents": ["food_nutrition"],
+      "conditions": [
+        ["pet_type", "?pet", "Dog"],
+        ["life_stage", "?pet", "Adult"],
+        ["activity_level", "?pet", "High"]
+      ],
+      "conclusion": ["recommend_diet", "?pet", "active_adult_dog_diet"],
+      "explanation": "Adult dogs with high activity levels burn more energy and benefit from high-quality protein and balanced fats portioned by body weight.",
+      "required_profile_fields": ["age", "weight", "activity_level"],
+      "advice_template": "Since {pet} is an active adult dog ({age}, {weight}, activity level: {activity_level}), feed a high-quality adult maintenance or active-dog formula rich in digestible protein and healthy fats, divided into two daily meals. Portion according to {weight} and monitor body condition.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R3",
+      "category": "Nutrition",
+      "intents": ["food_nutrition"],
+      "conditions": [
+        ["pet_type", "?pet", "Dog"],
+        ["life_stage", "?pet", "Adult"]
+      ],
+      "conclusion": ["recommend_diet", "?pet", "balanced_adult_dog_diet"],
+      "explanation": "Adult dogs need balanced adult maintenance nutrition to sustain energy and lean muscle without excess weight gain.",
+      "required_profile_fields": ["age", "weight"],
+      "advice_template": "For {pet} (adult dog, {age}, {weight}), provide a complete adult dog diet split into two measured meals per day. Keep treats under 10% of daily calories and avoid table scraps.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R4",
+      "category": "Nutrition",
+      "intents": ["food_nutrition", "age_related_care"],
+      "conditions": [
+        ["pet_type", "?pet", "Dog"],
+        ["life_stage", "?pet", "Senior"]
+      ],
+      "conclusion": ["recommend_diet", "?pet", "senior_dog_diet"],
+      "explanation": "Senior dogs generally have lower caloric needs and benefit from easily digestible protein, fiber, and joint-friendly nutrients.",
+      "required_profile_fields": ["age", "weight"],
+      "advice_template": "Because {pet} is in the senior stage ({age}, {weight}), opt for a digestible senior dog formula with moderate calories, omega fatty acids, and fiber. Ask your veterinarian if tailored joint or kidney-support nutrition is appropriate.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R5",
+      "category": "Nutrition",
+      "intents": ["food_nutrition"],
+      "conditions": [
+        ["has_allergy_flag", "?pet", "Yes"]
+      ],
+      "conclusion": ["dietary_caution", "?pet", "avoid_recorded_allergens"],
+      "explanation": "Pets with recorded food allergies must strictly avoid trigger ingredients and rely on verified limited-ingredient or vet-approved diets.",
+      "required_profile_fields": ["allergies"],
+      "advice_template": "Important allergy note for {pet}: avoid any food or treats containing {allergies}. Read ingredient labels carefully and consult your veterinarian before introducing novel proteins or elimination diets.",
+      "safety_level": "caution"
+    },
+    {
+      "rule_id": "R6",
+      "category": "Nutrition",
+      "intents": ["food_nutrition"],
+      "conditions": [
+        ["pet_type", "?pet", "Cat"],
+        ["life_stage", "?pet", "Kitten"]
+      ],
+      "conclusion": ["recommend_diet", "?pet", "kitten_growth_diet"],
+      "explanation": "Kittens require obligate-carnivore kitten food high in animal protein, taurine, and calories across 3-4 small daily meals.",
+      "required_profile_fields": ["age", "weight"],
+      "advice_template": "For {pet} (kitten, {age}, {weight}), provide complete kitten food rich in animal protein and taurine in 3 to 4 small meals daily, combining wet food for hydration with measured dry kitten kibble.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R7",
+      "category": "Nutrition",
+      "intents": ["food_nutrition"],
+      "conditions": [
+        ["pet_type", "?pet", "Cat"],
+        ["life_stage", "?pet", "Adult"]
+      ],
+      "conclusion": ["recommend_diet", "?pet", "adult_cat_hydration_diet"],
+      "explanation": "Adult cats are obligate carnivores that thrive on high-protein, taurine-complete diets with moisture support from wet food.",
+      "required_profile_fields": ["age", "weight"],
+      "advice_template": "For {pet} (adult cat, {age}, {weight}), feed a balanced, meat-first adult cat diet containing essential taurine. Including wet food daily supports healthy urinary hydration, alongside clean water stations away from the litter box.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R8",
+      "category": "Nutrition",
+      "intents": ["food_nutrition"],
+      "conditions": [
+        ["pet_type", "?pet", "Rabbit"],
+        ["staple_diet", "Rabbit", "?hay_diet"]
+      ],
+      "conclusion": ["recommend_diet", "?pet", "rabbit_high_fiber_hay_diet"],
+      "explanation": "Rabbits depend on continuous high-fiber hay intake for digestive motility and natural tooth wear.",
+      "required_profile_fields": [],
+      "advice_template": "For {pet} (Rabbit), the foundation of nutrition is {hay_diet}. Offer unlimited fresh Timothy hay daily, a handful of rabbit-safe leafy greens (like romaine or cilantro), and only a small measured portion of plain pellets.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R9",
+      "category": "Nutrition",
+      "intents": ["food_nutrition"],
+      "conditions": [
+        ["pet_type", "?pet", "Bird"],
+        ["staple_diet", "Bird", "?bird_diet"]
+      ],
+      "conclusion": ["recommend_diet", "?pet", "bird_pellet_veggie_diet"],
+      "explanation": "Seed-only diets cause nutrient deficiencies in pet birds; formulated pellets paired with fresh vegetables provide balanced micronutrients.",
+      "required_profile_fields": [],
+      "advice_template": "For {pet} (Bird), provide {bird_diet}. Avoid seed-only mixes as a main meal, refresh water multiple times daily, and strictly avoid avocado, chocolate, caffeine, and salty foods.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R10",
+      "category": "Exercise",
+      "intents": ["exercise"],
+      "conditions": [
+        ["pet_type", "?pet", "Dog"],
+        ["life_stage", "?pet", "Adult"],
+        ["activity_level", "?pet", "High"]
+      ],
+      "conclusion": ["recommend_exercise", "?pet", "structured_vigorous_dog_exercise"],
+      "explanation": "High-energy adult dogs need sustained daily physical and mental stimulation to prevent boredom and destructive habits.",
+      "required_profile_fields": ["age", "activity_level"],
+      "advice_template": "{pet} has a high activity level ({age}, {breed}). Aim for 60 to 90 minutes of daily activity split into brisk walks, fetch, or scent games, plus puzzle feeders for mental enrichment—avoiding intense exercise right after meals.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R11",
+      "category": "Exercise",
+      "intents": ["exercise"],
+      "conditions": [
+        ["pet_type", "?pet", "Dog"],
+        ["life_stage", "?pet", "Puppy"]
+      ],
+      "conclusion": ["recommend_exercise", "?pet", "gentle_short_puppy_play"],
+      "explanation": "Growing puppy joints and growth plates are sensitive to repetitive high-impact exercise, so short gentle play sessions are safest.",
+      "required_profile_fields": ["age"],
+      "advice_template": "Because {pet} is a young puppy ({age}), keep exercise short, low-impact, and frequent (around 5 minutes per month of age, twice daily). Focus on gentle leash exploration and soft play rather than long runs or high jumps.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R12",
+      "category": "Exercise",
+      "intents": ["exercise", "age_related_care"],
+      "conditions": [
+        ["pet_type", "?pet", "Dog"],
+        ["life_stage", "?pet", "Senior"]
+      ],
+      "conclusion": ["recommend_exercise", "?pet", "low_impact_senior_dog_walks"],
+      "explanation": "Senior dogs maintain mobility and healthy weight best with regular low-impact movement rather than strenuous exertion.",
+      "required_profile_fields": ["age"],
+      "advice_template": "For senior dog {pet} ({age}), stick to gentle, consistent daily walks on soft surfaces and low-impact sniffing enrichment. Watch for stiffness or limping and pace outings comfortably.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R13",
+      "category": "Exercise",
+      "intents": ["exercise"],
+      "conditions": [
+        ["pet_type", "?pet", "Cat"]
+      ],
+      "conclusion": ["recommend_exercise", "?pet", "interactive_cat_play_sessions"],
+      "explanation": "Cats exhibit natural stalk-pounce-catch bursts and stay fit with short interactive play sessions before meals.",
+      "required_profile_fields": [],
+      "advice_template": "For {pet} (Cat), schedule two or three 10 to 15 minute interactive play sessions daily using wand toys or laser-then-catch toys, followed by a meal or treat to satisfy natural hunting instincts.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R14",
+      "category": "Exercise",
+      "intents": ["exercise"],
+      "conditions": [
+        ["pet_type", "?pet", "Rabbit"]
+      ],
+      "conclusion": ["recommend_exercise", "?pet", "bunny_proofed_free_roam"],
+      "explanation": "Rabbits need several hours of daily supervised hop-and-explore space outside their enclosure to support bone and gut health.",
+      "required_profile_fields": [],
+      "advice_template": "Give {pet} at least 3 to 4 hours daily in a bunny-proofed exercise area (with electrical cords covered and non-slip flooring), along with cardboard tunnels and chewable willow toys.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R15",
+      "category": "Grooming",
+      "intents": ["grooming"],
+      "conditions": [
+        ["pet_type", "?pet", "Dog"]
+      ],
+      "conclusion": ["recommend_grooming", "?pet", "dog_brush_bath_nail_routine"],
+      "explanation": "Regular brushing removes loose coat and mats, while periodic nail trims and ear checks prevent discomfort and skin issues.",
+      "required_profile_fields": ["breed"],
+      "advice_template": "For {pet} ({breed}), brush the coat 2 to 4 times weekly (daily for double or long coats), bathe every 4 to 8 weeks with dog-specific shampoo, trim nails every 3 to 4 weeks, and inspect ears gently after baths or swims.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R16",
+      "category": "Grooming",
+      "intents": ["grooming"],
+      "conditions": [
+        ["pet_type", "?pet", "Cat"]
+      ],
+      "conclusion": ["recommend_grooming", "?pet", "cat_brushing_hairball_control"],
+      "explanation": "Although cats self-groom, routine brushing reduces swallowed fur, hairballs, and matting while letting owners check skin health.",
+      "required_profile_fields": [],
+      "advice_template": "Brush {pet} gently 2 to 3 times a week (daily for long-haired cats) to minimize hairballs and keep the coat tangle-free. Trim sharp claw tips every 2 to 3 weeks; routine full baths are rarely needed unless dirty.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R17",
+      "category": "Grooming",
+      "intents": ["grooming"],
+      "conditions": [
+        ["pet_type", "?pet", "Rabbit"]
+      ],
+      "conclusion": ["recommend_grooming", "?pet", "rabbit_dry_brush_never_bathe"],
+      "explanation": "Rabbits can experience severe stress and hypothermia from water baths, so gentle dry brushing and spot cleaning are required.",
+      "required_profile_fields": [],
+      "advice_template": "Brush {pet} gently during shedding seasons to prevent fur ingestion, trim nails every 4 to 6 weeks, and never give a full water bath unless directed by an exotic vet—use damp spot-cleaning instead.",
+      "safety_level": "caution"
+    },
+    {
+      "rule_id": "R18",
+      "category": "Grooming",
+      "intents": ["grooming"],
+      "conditions": [
+        ["pet_type", "?pet", "Bird"]
+      ],
+      "conclusion": ["recommend_grooming", "?pet", "bird_mist_bath_and_perches"],
+      "explanation": "Birds maintain feather condition via light misting or shallow water baths and natural-texture perches for nail wear.",
+      "required_profile_fields": [],
+      "advice_template": "Offer {pet} a shallow lukewarm bath dish or gentle warm-water misting 2 to 3 times a week, provide varied natural wood perches for foot health, and leave beak or wing trimming to an avian veterinarian.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R19",
+      "category": "Vaccination",
+      "intents": ["vaccination"],
+      "conditions": [
+        ["pet_type", "?pet", "?species"],
+        ["core_vaccine", "?species", "?vaccines"]
+      ],
+      "conclusion": ["recommend_vaccination", "?pet", "?vaccines"],
+      "explanation": "Core vaccinations protect companion animals from severe contagious diseases according to species and regional veterinary guidelines.",
+      "required_profile_fields": ["age"],
+      "advice_template": "For {pet} ({animal_type}, {age}), core vaccines typically include: {vaccines}. Current profile note: '{vaccination_info}'. Consult your veterinarian to confirm booster timing and lifestyle-specific vaccines.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R20",
+      "category": "Hygiene",
+      "intents": ["hygiene"],
+      "conditions": [
+        ["pet_type", "?pet", "?species"],
+        ["hydration_rule", "General", "?water_rule"]
+      ],
+      "conclusion": ["recommend_hygiene", "?pet", "daily_bowl_bedding_sanitation"],
+      "explanation": "Clean food/water bowls, bedding, and waste areas prevent bacterial buildup and parasites across all pet species.",
+      "required_profile_fields": [],
+      "advice_template": "For {pet}'s daily hygiene: wash food and water bowls daily with warm soapy water ({water_rule}), launder bedding weekly, and clean litter boxes, cages, or yard waste promptly using pet-safe cleaners.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R21",
+      "category": "Behaviour",
+      "intents": ["behaviour"],
+      "conditions": [
+        ["pet_type", "?pet", "Dog"]
+      ],
+      "conclusion": ["recommend_behaviour_care", "?pet", "enrichment_routine_observation"],
+      "explanation": "Many canine behaviour challenges stem from unmet exercise, boredom, anxiety, or sudden routine changes.",
+      "required_profile_fields": [],
+      "advice_template": "To support balanced behaviour in {pet}, maintain a predictable feeding and walk schedule, use sniff walks and puzzle feeders for mental outlets, and reward calm behaviour rather than using harsh punishment.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R22",
+      "category": "Behaviour",
+      "intents": ["behaviour"],
+      "conditions": [
+        ["pet_type", "?pet", "Cat"]
+      ],
+      "conclusion": ["recommend_behaviour_care", "?pet", "vertical_space_scratching_posts"],
+      "explanation": "Cats express natural territorial confidence through vertical perches, scratching posts, and quiet hiding spots.",
+      "required_profile_fields": [],
+      "advice_template": "To prevent scratching furniture or stress in {pet}, provide sturdy sisal scratching posts near resting spots, vertical perches or cat trees, and keep litter boxes in quiet, low-traffic corners.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R23",
+      "category": "Training",
+      "intents": ["training"],
+      "conditions": [
+        ["pet_type", "?pet", "?species"]
+      ],
+      "conclusion": ["recommend_training", "?pet", "positive_reinforcement_short_sessions"],
+      "explanation": "Positive reinforcement with immediate rewards and short 5-10 minute sessions builds reliable habits without fear or stress.",
+      "required_profile_fields": [],
+      "advice_template": "Train {pet} ({animal_type}) using positive reinforcement: reward desired actions immediately with small pet-safe treats or praise, keep sessions short (5 to 10 minutes), and stay consistent with cues across all family members.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R24",
+      "category": "Safety and emergencies",
+      "intents": ["pet_safety"],
+      "conditions": [
+        ["pet_type", "?pet", "?species"],
+        ["toxic_item", "?species", "?toxins"]
+      ],
+      "conclusion": ["recommend_safety", "?pet", "?toxins"],
+      "explanation": "Household toxins vary by species; securing dangerous foods, plants, and chemicals prevents accidental poisoning.",
+      "required_profile_fields": [],
+      "advice_template": "Key safety reminder for {pet} ({animal_type}): strictly keep away from {toxins}. Store human medicines and cleaning supplies in latched cabinets, keep ID tags/microchips updated, and contact an emergency vet immediately if ingestion is suspected.",
+      "safety_level": "caution"
+    },
+    {
+      "rule_id": "R25",
+      "category": "Common health concerns",
+      "intents": ["dental_care"],
+      "conditions": [
+        ["pet_type", "?pet", "?species"],
+        ["dental_care_habit", "?species", "?dental_habit"]
+      ],
+      "conclusion": ["recommend_dental_care", "?pet", "?dental_habit"],
+      "explanation": "Preventive oral care reduces plaque buildup, gum inflammation, and painful dental disease.",
+      "required_profile_fields": [],
+      "advice_template": "For {pet}'s dental health: practice {dental_habit}. Never use human toothpaste (which may contain xylitol or fluoride). Schedule a vet check if you notice bad breath, drooling, or difficulty chewing.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R26",
+      "category": "General pet care",
+      "intents": ["sleep_rest"],
+      "conditions": [
+        ["pet_type", "?pet", "?species"]
+      ],
+      "conclusion": ["recommend_sleep_setup", "?pet", "quiet_supportive_resting_area"],
+      "explanation": "Adequate uninterrupted sleep in a draft-free, comfortable spot supports immune health, mood, and recovery.",
+      "required_profile_fields": [],
+      "advice_template": "Provide {pet} ({animal_type}) with a quiet, draft-free, supportive sleeping area away from loud appliances. Puppies, kittens, and seniors often sleep 14 to 18+ hours a day—respecting undisturbed rest helps reduce stress.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R27",
+      "category": "Nutrition",
+      "intents": ["weight_management"],
+      "conditions": [
+        ["pet_type", "?pet", "?species"],
+        ["weight_recorded", "?pet", "Yes"]
+      ],
+      "conclusion": ["recommend_weight_plan", "?pet", "measured_portions_and_vet_bcs"],
+      "explanation": "Healthy weight management relies on measured meal portions, limiting treats, appropriate daily movement, and vet body-condition checks.",
+      "required_profile_fields": ["weight", "age"],
+      "advice_template": "For {pet}'s weight management (current weight: {weight}, age: {age}): use a kitchen scale or measuring cup for daily portions, keep treats below 10% of daily calories, pair diet with age-appropriate activity, and ask your vet for a Body Condition Score check.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R28",
+      "category": "Common health concerns",
+      "intents": ["general_health", "age_related_care"],
+      "conditions": [
+        ["pet_type", "?pet", "?species"],
+        ["life_stage", "?pet", "?stage"],
+        ["vet_checkup_frequency", "?stage", "?checkup_plan"]
+      ],
+      "conclusion": ["recommend_preventive_health", "?pet", "?checkup_plan"],
+      "explanation": "Routine veterinary wellness exams detect subtle health changes early based on the pet's life stage.",
+      "required_profile_fields": ["age"],
+      "advice_template": "For {pet} ({animal_type}, {life_stage} stage, {age}): plan preventive veterinary checkups {checkup_plan}, alongside regular parasite prevention and monitoring appetite, energy, coat, and bathroom habits.",
+      "safety_level": "educational"
+    },
+    {
+      "rule_id": "R29",
+      "category": "Common health concerns",
+      "intents": ["common_symptoms"],
+      "conditions": [
+        ["pet_type", "?pet", "?species"]
+      ],
+      "conclusion": ["recommend_symptom_triage", "?pet", "observe_and_consult_vet"],
+      "explanation": "A rule-based assistant cannot diagnose symptoms; mild changes warrant careful observation and prompt veterinary advice if persistent or severe.",
+      "required_profile_fields": [],
+      "advice_template": "I cannot diagnose medical conditions, but for {pet} ({animal_type}), note when the symptom started, appetite/water intake, energy level, and stool/urine changes. Contact a licensed veterinarian promptly if symptoms last over 24 hours, worsen, or involve pain, repeated vomiting, or breathing trouble.",
+      "safety_level": "vet_referral"
+    },
+    {
+      "rule_id": "R30",
+      "category": "General pet care",
+      "intents": ["general_health", "age_related_care"],
+      "conditions": [
+        ["pet_type", "?pet", "?species"]
+      ],
+      "conclusion": ["recommend_general_wellness", "?pet", "hydration_nutrition_enrichment_vet_care"],
+      "explanation": "Every domestic pet thrives on four core pillars: species-appropriate nutrition, clean water, daily enrichment, and preventive veterinary care.",
+      "required_profile_fields": [],
+      "advice_template": "Core wellness plan for {pet} ({animal_type}): maintain species-appropriate meals, constant fresh water, regular daily enrichment, clean living quarters, and routine preventive veterinary checkups.",
+      "safety_level": "educational"
+    }
+  ]
+}
